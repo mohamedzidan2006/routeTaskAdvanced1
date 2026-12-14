@@ -1,0 +1,41 @@
+﻿Q1: What is a generic class? Why use generics?
+A generic class is a class defined with one or more type parameters (like T) as placeholders. The real type is chosen when the class is used, e.g. List<int>. Generics give type safety (errors appear at compile time), code reuse (one class for many types), and better performance because there is no boxing/unboxing or casting.
+
+Q3: What are multiple type parameters?
+A generic type can have more than one type parameter, separated by commas, such as Dictionary<TKey, TValue>. Each parameter can be a different type.
+
+Q4: What is a generic method?
+A method with its own type parameter, declared after the method name (Swap<T>). It can live inside a non-generic class, and the compiler usually infers T from the arguments.
+
+Q6: What is a generic interface?
+An interface with type parameters. It defines a contract that works for any type, e.g. IRepository<T>, and each implementing class decides the real type.
+
+Q7: The struct constraint: where T : struct means T must be a non-nullable value type (int, double, DateTime, your own struct...).
+
+Q8: The class constraint: where T : class means T must be a reference type (class, interface, delegate, array).
+
+Q9: The new() constraint: where T : new() means T must have a public parameterless constructor, so we can write new T(). It must come last in the constraint list.
+
+Q10: The interface constraint: where T : IComparable<T> means T must implement that interface, so we can call the interface members on T.
+
+Q11: The base class constraint: where T : Animal means T must be Animal or a class derived from it, so we can use the members of Animal.
+
+Q12: Multiple constraints: We list them after the same where, separated by commas. The class/struct constraint comes first and new() comes last: where T : class, IComparable<T>, new().
+
+Q13: What does default do in generics?
+default (or default(T)) returns the default value of T whatever it is: null for reference types, 0 for numbers, false for bool, and a zeroed struct for structs. We use it because we can't write null or 0 for an unknown T.
+
+Q15: Covariance and out:
+Covariance lets you use a more derived type than originally specified, e.g. assign IEnumerable<string> to IEnumerable<object>. The out keyword marks a type parameter as covariant: T can only be used as an output (return type), never as an input parameter. It works only on interfaces and delegates.
+
+Q16: Contravariance and in:
+Contravariance lets you use a less derived (more general) type than specified, e.g. assign Action<object> to Action<string>. The in keyword marks the type parameter as contravariant: T can only be used as an input (method parameter), never as a return type.
+
+Q17: Difference:
+Covariance (out) goes from derived to base for outputs: IProducer<Dog> can be used as IProducer<Animal>. Contravariance (in) goes from base to derived for inputs: IPrinter<Animal> can be used as IPrinter<Dog>. Covariance is about producing values, contravariance is about consuming values.
+
+Q18: Static members in generic types:
+Each closed generic type (Counter<int>, Counter<string>) gets its own separate copy of the static members. They are not shared between different type arguments, only between objects of the same closed type.
+
+Q19: Inheriting from a generic class:
+There are three ways: (1) inherit from a closed type: class IntBox : BaseBox<int>, (2) keep the type parameter open: class SmartBox<T> : BaseBox<T>, (3) open with extra constraints: class NumBox<T> : BaseBox<T> where T : struct.
